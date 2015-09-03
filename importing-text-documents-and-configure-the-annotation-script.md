@@ -6,9 +6,15 @@ Importing documents involves 5 steps
   4. execute the discover script
 
 ## 1. Create the csv file
+An [example of csv file](https://github.com/CVCEeu-dh/histograph.wiki.git) is available on the repo.
+The special column headers `title_*`, `caption_*` and `url_*` are used to deal with different languages, along with the field `languages`. For instance, if you have a bilingual document in english and french, make sure that:
+ 1. the related `languages` field contains the available languages, separated by a comma: `en,fr`
+ 2. the fields `title_en`, `title_fr`,`caption_en`, `caption_fr`, `url_en`, `url_fr` are present
 
+Histograph uses the column headers to check the validity of the csv file: please make sure that all the column headers specified in the example are required and that `title_*`, `caption_*` and `url_*` columns are set for every language.
 
 2. Adjusting settings.js
+
 ```
 
 histograph/
