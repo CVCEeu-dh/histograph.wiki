@@ -14,13 +14,21 @@ The special column headers `title_*`, `caption_*` and `url_*` are used to deal w
 Histograph uses the column headers to check the validity of the csv file: please make sure that all the column headers specified in the example are required and that `title_*`, `caption_*` and `url_*` columns are set for every language.
 
 2. Adjusting settings.js
+Each `url_*` field must contain a *relative* path: Histograph looks for that file under the path specified in settings.js
 
 ```
+  paths: {
+    media: '/path/to/media/items',
+    txt:   '/path/to/txt/items',
+    ...
+  },
+```
 
-histograph/
-├── client/
-...
-│
- settings.js
+So, if the `url_en` value for our `first_document.txt` is `test/first_document.txt`, histograph expects to find the text file in this position:
 
+```
+/path/to
+├── media/  
+└── txt/
+    └──test/first_document.txt
 ```
