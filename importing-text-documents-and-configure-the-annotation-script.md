@@ -6,6 +6,7 @@ Importing documents involves 5 steps
   4. execute the import script
   5. execute the discover script
 
+
 ## 1. Create the csv file
 An [example of csv file](https://github.com/CVCEeu-dh/histograph.wiki.git) is available on the repo.
 The `slug` column is the unique identifier for your document and it is required. Two document with the same slug would be merged during the import process.
@@ -14,6 +15,7 @@ The special column headers `title_*`, `caption_*` and `url_*` are used to deal w
  2. the fields `title_en`, `title_fr`,`caption_en`, `caption_fr`, `url_en`, `url_fr` are present
 
 Histograph uses the column headers to check the validity of the csv file: please make sure that all the column headers specified in the example are required and that `title_*`, `caption_*` and `url_*` columns are set for every language.
+
 
 ## 2. Adjusting settings.js: set the folder path.
 Each `url_*` field must contain a *relative* path: Histograph looks for that file under the path specified in `settings.js`
@@ -34,6 +36,8 @@ So, if the `url_en` value for our `first_document.txt` is `test/first_document.t
 └── txt/
     └──test/first_document.txt
 ```
+
+
 ## 3. Adjusting settings.js: configure annotation
 Setup yagoaida endpoint or textrazor :
 ```
@@ -78,21 +82,24 @@ Then configure the services and the geoservices used by specifying the language 
   },
 ```
 
-4.execute the import script
+## 4.execute the import script
 ```
   > cd /path/to/histograph
   > node .\scripts\manage.js --task=import-resources --source=/path/to/my-resources.tsv
 And waiting until every documents are imported
 ```
-5.execute the discover script
-Discover script will save the document metadata in a `(resource)` node, then will extract the named entities for each text in your `disambiguation.fields`. The annotated version of the resource will be stored in neo4j - the `(version:annotation)` node and linked to the resource by a `(version:annotation)-[:describes]->(resource)` relationship.
+
+
+## 5.execute the discover script
+Discover script will save the document metadata in a `(resource)` node, then will extract the named entities for each text in your `disambiguation.fields`. The annotated version of the resource will be stored in neo4j - the `(version:annotation)` node and linked to the resource by a `(version:annotation)-[:describes]->(resource)` relationship. The entities extracted will be linked as generic `appears_in` relationship; e.g. `(entity:person)-[:appears_in]->(resource)`.
 Discover can be performed on the whole corpus (you can specify --limit and --offset if you have a lot of documents):
 ```
   > cd /path/to/histograph
-  > node .\scripts\manage.js --task=discover-resources
+  > node .\scripts\manage.js --task=discover-resources --limit=10
 ```
 or for a single document, by specifying the `(resource)` node id:
 ```
   > cd /path/to/histograph
   > node .\scripts\manage.js --task=discover-resource --id=567890
 ```
+that's all!
