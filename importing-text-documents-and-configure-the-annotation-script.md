@@ -8,7 +8,7 @@ Importing documents involves 5 steps
 
 
 ## 1. Create the csv file
-An [example of csv file](https://github.com/CVCEeu-dh/histograph.wiki.git) is available on the repo.
+An [example of csv file](https://github.com/CVCEeu-dh/histograph/blob/master/scripts/import-resources.example.tsv) is available on the repo.
 The `slug` column is the unique identifier for your document and it is required. Two document with the same slug would be merged during the import process.
 The special column headers `title_*`, `caption_*` and `url_*` are used to deal with different languages, along with the field `languages`. For instance, if you have a bilingual document in English and French, make sure that:
  1. the related `languages` field contains the available languages, separated by a comma: `en,fr`
