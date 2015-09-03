@@ -1,20 +1,21 @@
 Importing documents involves 5 steps
 
   1. prepare a csv file, tab separated that contains the list of documents metadata
-  2. configure the settings.js by adjusting annotation parameters
-  3. execute the import script
-  4. execute the discover script
+  2. set the folder path which stores the documents in the settings.js file
+  3. configure the settings.js by adjusting annotation parameters
+  4. execute the import script
+  5. execute the discover script
 
 ## 1. Create the csv file
 An [example of csv file](https://github.com/CVCEeu-dh/histograph.wiki.git) is available on the repo.
-The special column headers `title_*`, `caption_*` and `url_*` are used to deal with different languages, along with the field `languages`. For instance, if you have a bilingual document in english and french, make sure that:
+The special column headers `title_*`, `caption_*` and `url_*` are used to deal with different languages, along with the field `languages`. For instance, if you have a bilingual document in English and French, make sure that:
  1. the related `languages` field contains the available languages, separated by a comma: `en,fr`
  2. the fields `title_en`, `title_fr`,`caption_en`, `caption_fr`, `url_en`, `url_fr` are present
 
 Histograph uses the column headers to check the validity of the csv file: please make sure that all the column headers specified in the example are required and that `title_*`, `caption_*` and `url_*` columns are set for every language.
 
-2. Adjusting settings.js
-Each `url_*` field must contain a *relative* path: Histograph looks for that file under the path specified in settings.js
+## 2. Adjusting settings.js: set the folder path.
+Each `url_*` field must contain a *relative* path: Histograph looks for that file under the path specified in `settings.js`
 
 ```
   paths: {
@@ -24,11 +25,54 @@ Each `url_*` field must contain a *relative* path: Histograph looks for that fil
   },
 ```
 
-So, if the `url_en` value for our `first_document.txt` is `test/first_document.txt`, histograph expects to find the text file in this position:
+So, if the `url_en` value for our `first_document.txt` is `test/first_document.txt` the complete path would be:
 
 ```
 /path/to
 ├── media/  
 └── txt/
     └──test/first_document.txt
+```
+## 2. Adjusting settings.js: configure annotation
+Setup yagoaida endpoint or textrazor :
+```
+  yagoaida: {
+    endpoint: 'https://gate.d5.mpi-inf.mpg.de/aida/service/disambiguate' 
+  },
+```
+Configure the geonames and / or geocoding to refine the information about the *locations* extracted:
+```
+  geonames : {
+    endpoint: 'http://api.geonames.org/searchJSON',
+    username: 'your username'
+  },
+
+  geocoding: { // google geocoding api
+    endpoint: 'https://maps.googleapis.com/maps/api/geocode/json',
+    key: 'XXXXXXXXXXXXXX'
+  },
+```
+Then complete the disambiguation section of the settings.js script accordingly.
+Configure the fields that will be used for the analysis, without their language suffix:
+```
+  disambiguation: {
+    fields: [
+      "title",
+      "caption",
+      "url"
+    ],
+  ...
+  }
+```
+Then configure the services and the geoservices used by specifying the language support
+```
+    services: {
+      "yagoaida": ['en'],
+      // "textrazor": ['en', 'fr', 'de']
+    },
+    geoservices: {
+      'geonames': ['en', 'fr', 'de'],
+      'geocoding': ['en', 'fr', 'de']
+    }
+  },
 ```
