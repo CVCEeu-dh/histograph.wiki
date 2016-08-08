@@ -57,7 +57,7 @@ Each resource can be linked via an `appears_in` relationship to nodes labelled `
 (ent:entity:person)-[r:appears_in]->(res:resource)
 ```
 
-### 1.3 Tfidf calculation
+### 1.1 Tfidf calculation
 The relationship set `(ent:entity:person)-[r:appears_in]->(res:resource)` is used to calculate similarity index between two resources or two entities. Then every relationship must contain at least the property `frequency`, an **integer number** stating the *number of occurrences* for that entity in the (res:resource) document context (i.e. at least 1).
 The `frequency` is then used to calculate the **tfidf** value. This is normally done by the **tfidf script** accessible via the command line:
 
